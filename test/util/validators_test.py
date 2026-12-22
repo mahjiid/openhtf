@@ -260,6 +260,16 @@ class TestEqualsFactory(unittest.TestCase):
 
 class TestWithinPercent(unittest.TestCase):
 
+  def test_zero_marginal_percent(self):
+    validator = validators.WithinPercent(
+        expected=100, percent=10, marginal_percent=0)
+    self.assertEqual(validator.marginal_minimum, 100)
+    self.assertEqual(validator.marginal_maximum, 100)
+    self.assertTrue(validator.is_marginal(99))
+    self.assertTrue(validator.is_marginal(101))
+    self.assertFalse(validator.is_marginal(111))
+    self.assertFalse(validators.WithinPercent(100, 10).is_marginal(99))
+
   def test_raises_for_negative_percentage(self):
     with self.assertRaisesRegex(ValueError, 'percent argument is'):
       validators.WithinPercent(expected=100, percent=-1)
